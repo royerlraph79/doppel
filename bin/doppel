@@ -235,7 +235,7 @@ compile_helpers() {
     for pair in "launcher:doppel-launcher" "alert:doppel-alert" "url-handler:doppel-url-handler"; do
         src="$ENGINE_SRC/${pair%%:*}/main.m"
         bin="$BUILD_CACHE/${pair##*:}"
-        /usr/bin/clang -fobjc-arc -O2 -framework Cocoa -framework ApplicationServices \
+        /usr/bin/clang -fobjc-arc -O2 -mmacosx-version-min=14.0 -framework Cocoa -framework ApplicationServices \
             -framework AVFoundation -framework UserNotifications -framework Security \
             -framework CoreServices \
             -o "$bin" "$src" || \
