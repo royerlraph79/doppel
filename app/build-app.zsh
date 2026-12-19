@@ -105,17 +105,19 @@ readonly PAYLOAD="$APP/Contents/Resources/doppel"
 
 print -r -- "Compiling instance helpers…"
 typeset -a arch_flags
+# Keep generated launchers compatible with the minimum macOS supported by the app.
+readonly deployment_target_flag="-mmacosx-version-min=14.0"
 if [[ "$UNIVERSAL" == "1" ]]; then
     arch_flags=(-arch arm64 -arch x86_64)
 else
     arch_flags=()
 fi
-/usr/bin/clang -fobjc-arc -O2 $arch_flags -framework Cocoa -framework ApplicationServices \
+/usr/bin/clang -fobjc-arc -O2 $deployment_target_flag $arch_flags -framework Cocoa -framework ApplicationServices \
     -framework AVFoundation -framework UserNotifications -framework Security \
     -o "$PAYLOAD/prebuilt/doppel-launcher" "$REPO_ROOT/engine/launcher/main.m"
-/usr/bin/clang -fobjc-arc -O2 $arch_flags -framework Cocoa \
+/usr/bin/clang -fobjc-arc -O2 $deployment_target_flag $arch_flags -framework Cocoa \
     -o "$PAYLOAD/prebuilt/doppel-alert" "$REPO_ROOT/engine/alert/main.m"
-/usr/bin/clang -fobjc-arc -O2 $arch_flags -framework Cocoa \
+/usr/bin/clang -fobjc-arc -O2 $deployment_target_flag $arch_flags -framework Cocoa \
     -o "$PAYLOAD/prebuilt/doppel-url-handler" "$REPO_ROOT/engine/url-handler/main.m"
 if [[ "$UNIVERSAL" == "1" ]]; then
     /usr/bin/swiftc -O -target arm64-apple-macos14.0 "$REPO_ROOT/engine/icon/main.swift" \
